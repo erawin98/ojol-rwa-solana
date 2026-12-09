@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ojol RWA ($OJOLS) — Phygital Leather Jacket Protocol on Solana</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="brand">
+      <span class="badge">SOLANA RWA</span>
+      <h1>Ojol RWA <span>($OJOLS)</span></h1>
+    </div>
+    <button id="connectWalletBtn" class="btn-primary">Connect Phantom Wallet</button>
+  </header>
+
+  <main class="container">
+    <!-- Panel Keamanan CoinGecko API Key -->
+    <section class="card api-panel">
+      <h2>1. Live Market Oracle (CoinGecko Analyst API)</h2>
+      <p class="subtitle">Enter your CoinGecko API key locally to fetch real-time SOL & USDC rates for Indonesian MSME leather exports. Your key stays in your browser only.</p>
+      <div class="input-group">
+        <input type="password" id="apiKeyInput" placeholder="Paste your CG-... Analyst API Key here" />
+        <button id="fetchPriceBtn" class="btn-accent">Sync Live Prices</button>
+      </div>
+      <div id="rateStatus" class="status-text">Status: Waiting for API Key...</div>
+      <div class="ticker-grid">
+        <div class="ticker-box">
+          <span>SOL / IDR</span>
+          <strong id="solIdrRate">Rp -</strong>
+        </div>
+        <div class="ticker-box">
+          <span>USDC / IDR</span>
+          <strong id="usdcIdrRate">Rp -</strong>
+        </div>
+        <div class="ticker-box">
+          <span>$OJOLS Backing Ratio</span>
+          <strong>1 Jacket = 1,000 $OJOLS</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- Katalog Phygital Jaket Kulit UMKM -->
+    <section class="products-section">
+      <h2>2. Tokenized MSME Leather Jacket Catalog</h2>
+      <div class="product-grid">
+        <!-- Produk 1: Seragam Harian Ojol -->
+        <div class="card product-card">
+          <div class="tag">LOCAL UTILITY</div>
+          <h3>Ojol Street Rider Jacket</h3>
+          <p class="desc">Windproof genuine cowhide uniform engineered for Indonesian online motorcycle taxi drivers (Ojol). NFC-chipped for on-chain authenticity.</p>
+          <div class="price-box">
+            <div>Base Price: <strong>Rp 1,250,000</strong></div>
+            <div>USDC Equivalent: <strong id="ojolUsdcPrice">- USDC</strong></div>
+            <div>SOL Equivalent: <strong id="ojolSolPrice">- SOL</strong></div>
+          </div>
+          <button class="btn-mint" onclick="simulateMint('Ojol Street Rider Jacket', 1250000)">Simulate RWA Mint ($OJOLS)</button>
+        </div>
+
+        <!-- Produk 2: Edisi Ekspor Premium -->
+        <div class="card product-card">
+          <div class="tag export">EXPORT GRADE</div>
+          <h3>Garut Heritage Export Jacket</h3>
+          <p class="desc">Handcrafted full-grain sheepskin leather jacket from Garut MSME artisans. Backed 1:1 by physical vault inventory & export certificate.</p>
+          <div class="price-box">
+            <div>Base Price: <strong>Rp 2,850,000</strong></div>
+            <div>USDC Equivalent: <strong id="exportUsdcPrice">- USDC</strong></div>
+            <div>SOL Equivalent: <strong id="exportSolPrice">- SOL</strong></div>
+          </div>
+          <button class="btn-mint" onclick="simulateMint('Garut Heritage Export Jacket', 2850000)">Simulate RWA Mint ($OJOLS)</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Transparansi Bagi Hasil & Log Transaksi RWA -->
+    <section class="card transparency-panel">
+      <h2>3. On-Chain MSME Profit Sharing & RWA Ledger</h2>
+      <div class="split-bars">
+        <div class="split-item">
+          <span>75% Direct to Local Leather Artisans (UMKM)</span>
+          <div class="bar"><div class="fill" style="width: 75%;"></div></div>
+        </div>
+        <div class="split-item">
+          <span>15% Raw Material & NFC Verification Pool</span>
+          <div class="bar"><div class="fill" style="width: 15%;"></div></div>
+        </div>
+        <div class="split-item">
+          <span>10% Ojol Driver Community & Protocol Treasury</span>
+          <div class="bar"><div class="fill" style="width: 10%;"></div></div>
+        </div>
+      </div>
+      <div id="txLog" class="tx-log">No RWA minting simulated yet. Connect Phantom Wallet & click "Simulate RWA Mint" above.</div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Built by Era Winarso (An Ojol's Web3 Journal) • Powered by CoinGecko Analyst API & Solana</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
